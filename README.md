@@ -9,7 +9,7 @@ review before saving.
 
 ## Current status
 
-Milestones 0 and 1 are complete. The NVIDIA provider for Milestone 2 is
+Milestones 0, 1 and 3 are complete. The NVIDIA provider for Milestone 2 is
 implemented and awaits a live smoke test with a locally configured key. See:
 
 - [`AGENTS.md`](AGENTS.md) — project rules and current audit baseline
@@ -39,6 +39,7 @@ export PATH="/Users/mvfernando/.local/bin:$PATH"
 cd /Users/mvfernando/Documents/ChatGPT/fieldops-ai/backend
 uv venv --python 3.12 .venv
 uv sync --dev
+uv run alembic upgrade head
 cp ../.env.example .env
 uv run uvicorn app.main:app --reload
 ```
@@ -57,9 +58,11 @@ uv run pytest
 ```
 
 The analysis endpoint accepts a multipart image and description at
-`POST /api/analyse`. It does not persist observations. Keep `AI_PROVIDER=mock`
-for local development without credentials; use `AI_PROVIDER=nvidia` only after
-configuring a local key and synthetic test data.
+`POST /api/analyse` and does not persist observations. A reviewed result can be
+confirmed through `POST /api/observations`, then listed through
+`GET /api/observations`. Keep `AI_PROVIDER=mock` for local development without
+credentials; use `AI_PROVIDER=nvidia` only after configuring a local key and
+synthetic test data.
 
 ## Safety boundary
 

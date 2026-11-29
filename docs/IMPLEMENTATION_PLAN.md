@@ -93,6 +93,20 @@ Implemented in `backend/app/providers/nvidia.py`:
 Pending: configure a new local `backend/.env` key and run one live smoke test
 with synthetic data. Do not commit `.env` or include the key in chat.
 
+## M3 — persistence and confirmed history — complete
+
+- SQLAlchemy observation model and SQLite configuration.
+- Alembic migration `0001_create_observations`.
+- Explicit confirmation endpoint that stores original and human-edited
+  analyses separately.
+- Paginated history, detail, and deletion endpoints.
+- Private image storage abstraction with generated names and safe deletion.
+- Integration test covering confirmation, provenance preservation, history,
+  detail, and deletion.
+
+The M3 suite has 10 passing tests. NVIDIA live verification remains independent
+of this milestone and is not required for mock-based persistence testing.
+
 ### M1 acceptance
 
 - The app starts without NVIDIA credentials.
