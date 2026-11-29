@@ -2,14 +2,15 @@
 
 Turn field observations into structured maintenance records.
 
-This repository is at the audit/setup stage. The MVP will accept a synthetic
-maintenance image and a short description, produce a structured draft with
-clear provenance and uncertainty, and require human review before saving.
+This repository contains the backend foundation for the MVP. The application
+accepts a synthetic maintenance image and a short description, produces a
+structured draft with clear provenance and uncertainty, and requires human
+review before saving.
 
 ## Current status
 
-Milestone 0 documentation and environment baseline are being prepared. No
-application code has been implemented yet. See:
+Milestones 0 and 1 are complete. The NVIDIA provider for Milestone 2 is
+implemented and awaits a live smoke test with a locally configured key. See:
 
 - [`AGENTS.md`](AGENTS.md) — project rules and current audit baseline
 - [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) — M0/M1 plan,
