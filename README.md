@@ -1,0 +1,68 @@
+# FieldOps AI
+
+Turn field observations into structured maintenance records.
+
+This repository is at the audit/setup stage. The MVP will accept a synthetic
+maintenance image and a short description, produce a structured draft with
+clear provenance and uncertainty, and require human review before saving.
+
+## Current status
+
+Milestone 0 documentation and environment baseline are being prepared. No
+application code has been implemented yet. See:
+
+- [`AGENTS.md`](AGENTS.md) — project rules and current audit baseline
+- [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) — M0/M1 plan,
+  risks, assumptions, and decisions requiring confirmation
+- [`docs/AUTHENTICATION.md`](docs/AUTHENTICATION.md) — current authentication
+  status and planned credential/token handling
+- Complete product specification: the user-provided
+  `/Users/mvfernando/Downloads/FieldOps_AI_Project_Spec_for_Codex.md`.
+
+## Intended provider modes
+
+`mock` remains the default development mode and works without credentials.
+The NVIDIA provider is now implemented behind `AI_PROVIDER=nvidia` using
+`nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`; its live smoke test still
+requires a locally configured key and synthetic images only. It sends inline
+image data, requests JSON, disables visible reasoning, and validates the
+response server-side.
+
+## Local setup (Milestone 1)
+
+The backend targets Python 3.12 and uses a project-local environment managed
+by `uv`. These commands do not modify the system Python:
+
+```bash
+export PATH="/Users/mvfernando/.local/bin:$PATH"
+cd /Users/mvfernando/Documents/ChatGPT/fieldops-ai/backend
+uv venv --python 3.12 .venv
+uv sync --dev
+cp ../.env.example .env
+uv run uvicorn app.main:app --reload
+```
+
+The API is then available at `http://127.0.0.1:8000`. Check
+`http://127.0.0.1:8000/api/health` or the development OpenAPI page at
+`http://127.0.0.1:8000/docs`.
+
+Run the checks with:
+
+```bash
+cd /Users/mvfernando/Documents/ChatGPT/fieldops-ai/backend
+uv run ruff format --check app tests
+uv run ruff check app tests
+uv run pytest
+```
+
+The analysis endpoint accepts a multipart image and description at
+`POST /api/analyse`. It does not persist observations. Keep `AI_PROVIDER=mock`
+for local development without credentials; use `AI_PROVIDER=nvidia` only after
+configuring a local key and synthetic test data.
+
+## Safety boundary
+
+FieldOps AI assists with documenting observations. It is not a technician, an
+electrician, a gas engineer, a safety inspector, or a diagnostic service. It
+must not provide repair instructions or certify safety. Only synthetic data is
+allowed in the demonstration.
