@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Turn field observations into structured maintenance records." />
+    <title>FieldOps AI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div>
+        <p class="eyebrow">FIELDOPS AI</p>
+        <h1>Maintenance observation workspace</h1>
+        <p class="lede">Turn field observations into structured, reviewable records.</p>
+      </div>
+      <div class="provider-pill" id="provider-pill">Loading provider…</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel intake-panel" aria-labelledby="intake-heading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">01 · Capture</p>
+            <h2 id="intake-heading">Describe the observation</h2>
+          </div>
+          <span class="step-status">Human review required</span>
+        </div>
+
+        <div class="notice">
+          AI output is a draft for documentation, not a diagnosis or safety certification.
+        </div>
+
+        <form id="analysis-form">
+          <label class="upload-zone" for="image-input">
+            <input id="image-input" name="image" type="file" accept="image/jpeg,image/png,image/webp" required />
+            <span class="upload-icon" aria-hidden="true">＋</span>
+            <strong>Choose a synthetic equipment image</strong>
+            <span id="file-name">JPEG, PNG or WEBP · max 10 MB</span>
+          </label>
+          <img id="image-preview" class="image-preview hidden" alt="Selected observation preview" />
+
+          <label for="description">What did you observe? <span class="required">*</span></label>
+          <textarea id="description" name="description" rows="5" maxlength="2000" required placeholder="Example: The boiler makes an unusual noise and sometimes stops working."></textarea>
+
+          <div class="form-grid">
+            <div><label for="property-reference">Property reference</label><input id="property-reference" name="property_reference" maxlength="200" /></div>
+            <div><label for="location">Location / room</label><input id="location" name="location" maxlength="200" /></div>
+            <div><label for="equipment-category">Equipment category</label><input id="equipment-category" name="equipment_category" maxlength="100" placeholder="e.g. boiler" /></div>
+            <div><label for="asset-reference">Asset reference</label><input id="asset-reference" name="asset_reference" maxlength="200" /></div>
+          </div>
+
+          <label class="checkbox-label"><input id="issue-active" name="issue_active" type="checkbox" /> The issue is still active</label>
+          <button class="primary-button" id="analyse-button" type="submit">Analyse observation</button>
+          <p class="error-message hidden" id="form-error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="panel draft-panel" aria-labelledby="draft-heading">
+        <div class="panel-heading">
+          <div><p class="eyebrow">02 · Review</p><h2 id="draft-heading">Structured draft</h2></div>
+          <span class="step-status" id="draft-status">Waiting for analysis</span>
+        </div>
+        <div id="empty-draft" class="empty-state"><span class="empty-mark">◌</span><p>Your reviewed draft will appear here.</p></div>
+        <div id="draft-content" class="hidden">
+          <div class="summary-editor"><label for="summary-input">Summary</label><textarea id="summary-input" rows="3"></textarea></div>
+          <div class="card-grid">
+            <article class="info-card reported"><h3>Reported by user</h3><textarea id="reported-input" rows="5"></textarea></article>
+            <article class="info-card visible"><h3>Visible in image</h3><textarea id="visible-input" rows="5"></textarea></article>
+            <article class="info-card inferred"><h3>AI interpretation</h3><textarea id="inferred-input" rows="5"></textarea></article>
+            <article class="info-card unknown"><h3>Not established</h3><textarea id="unknown-input" rows="5"></textarea></article>
+          </div>
+          <div class="priority-card">
+            <div><label for="priority-input">Suggested priority</label><select id="priority-input"><option>low</option><option>medium</option><option>high</option><option>urgent_review</option></select></div>
+            <div><label for="rationale-input">Rationale</label><textarea id="rationale-input" rows="3"></textarea></div>
+          </div>
+          <div class="follow-up"><h3>Follow-up questions</h3><ul id="questions-list"></ul></div>
+          <div class="safety-box" id="safety-box"><strong>Safety note</strong><p id="safety-text"></p></div>
+          <div class="actions"><button class="secondary-button" id="discard-button" type="button">Discard</button><button class="primary-button" id="confirm-button" type="button">Confirm and save</button></div>
+          <p class="error-message hidden" id="confirm-error" role="alert"></p>
+        </div>
+      </section>
+
+      <section class="panel history-panel" aria-labelledby="history-heading">
+        <div class="panel-heading"><div><p class="eyebrow">03 · History</p><h2 id="history-heading">Confirmed observations</h2></div><button class="text-button" id="refresh-history" type="button">Refresh</button></div>
+        <div id="history-list" class="history-list"><p class="muted">No confirmed observations yet.</p></div>
+      </section>
+    </main>
+    <footer>FieldOps AI · Synthetic-data demonstration · Human review required</footer>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

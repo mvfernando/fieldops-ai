@@ -9,8 +9,9 @@ review before saving.
 
 ## Current status
 
-Milestones 0, 1, 2 and 3 are complete. The NVIDIA provider passed a live smoke
-test with synthetic data. See:
+Milestones 0, 1, 2 and 3 are complete. Milestone 4 now includes a browser UI
+served by FastAPI. The NVIDIA provider passed a live smoke test with synthetic
+data. See:
 
 - [`AGENTS.md`](AGENTS.md) — project rules and current audit baseline
 - [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) — M0/M1 plan,
@@ -44,7 +45,8 @@ cp ../.env.example .env
 uv run uvicorn app.main:app --reload
 ```
 
-The API is then available at `http://127.0.0.1:8000`. Check
+The web app is then available at `http://127.0.0.1:8000/`; the API is available
+under `http://127.0.0.1:8000/api`. Check
 `http://127.0.0.1:8000/api/health` or the development OpenAPI page at
 `http://127.0.0.1:8000/docs`.
 

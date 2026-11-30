@@ -109,6 +109,23 @@ was HTTP 200 and passed the server-side schema after normalizing the model's
 The M3 suite has 10 passing tests. NVIDIA live verification remains independent
 of this milestone and is not required for mock-based persistence testing.
 
+## M4 — browser review workflow — in progress
+
+Implemented as a lightweight FastAPI-served interface because the environment
+has no Node/npm runtime and the MVP does not need a second runtime yet.
+
+- Responsive capture form with JPEG/PNG/WEBP upload and synthetic-data notice.
+- Provider indicator, loading/error states, image preview, and privacy/safety
+  copy.
+- Editable summary, provenance sections, unknowns, priority rationale, follow-up
+  questions, safety note, discard, and explicit confirmation.
+- Confirmed-observation history with refresh and deletion.
+- No automatic save after analysis.
+
+The server serves `/` and the API remains under `/api`. Manual browser QA is
+still recommended for keyboard navigation, mobile layout, and the full
+NVIDIA-backed confirm flow.
+
 ### M1 acceptance
 
 - The app starts without NVIDIA credentials.
