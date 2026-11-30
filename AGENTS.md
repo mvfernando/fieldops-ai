@@ -70,9 +70,9 @@ plan only; do not implement the application until explicitly requested.
 - Git branch: `main`; no commits and no configured remote at audit time.
 - Backend foundation is under `backend/`, with a Python 3.12 target, FastAPI,
   Pydantic schemas, mock and NVIDIA providers, image validation,
-  health/analyse routes, and tests. There is still no frontend, database
-  persistence, or user authentication. The NVIDIA live smoke test is pending a
-  local key in `backend/.env`.
+  health/analyse routes, and tests. There is still no frontend or user
+  authentication. The NVIDIA provider has passed a live synthetic-data smoke
+  test.
 - Python 3.14.2 remains the system runtime. Python 3.12.16 is managed by uv and
   used only by `backend/.venv`. Node/npm are not required for M1. Ruff and
   pytest run through the project environment.
@@ -81,7 +81,6 @@ plan only; do not implement the application until explicitly requested.
 
 ## Scope of the current task
 
-Milestone 1 is complete. Milestone 2 provider code is present for the approved
-model, but it is not considered live-verified until a local synthetic-data
-smoke test succeeds. Do not add frontend or persistence code until the user
-reviews the M2 provider result.
+Milestones 1 and 2 are complete for the backend/provider scope. Do not add
+frontend changes beyond the next approved milestone, and keep the live NVIDIA
+configuration local; never commit `.env` or credentials.

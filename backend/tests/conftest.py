@@ -8,7 +8,8 @@ from PIL import Image
 
 
 @pytest.fixture(autouse=True)
-def clear_settings_cache() -> None:
+def clear_settings_cache(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AI_PROVIDER", "mock")
     get_settings.cache_clear()
 
 

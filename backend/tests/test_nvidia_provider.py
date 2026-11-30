@@ -3,7 +3,7 @@ import json
 import httpx
 import pytest
 from app.core.config import Settings
-from app.providers.nvidia import NvidiaNimProvider, NvidiaProviderError
+from app.providers.nvidia import NvidiaNimProvider, NvidiaProviderError, _normalize_provider_payload
 from app.schemas.analysis import AnalysisRequestContext
 
 from .conftest import make_png
@@ -101,3 +101,20 @@ async def test_nvidia_provider_hides_provider_failure_details():
             description="A maintenance observation.",
             context=AnalysisRequestContext(),
         )
+
+
+def test_nvidia_priority_variant_is_normalized():
+    payload = {
+        **valid_provider_payload(),
+        "priority": "medium",
+        "priorityAssessment": {
+            "rationale": "Intermittent operation was reported.",
+            "uncertainty": "Operating conditions are unverified.",
+            "professional_assessment_recommended": True,
+        },
+    }
+
+    normalized = _normalize_provider_payload(payload)
+
+    assert normalized["priority"]["suggested"] == "medium"
+    assert "priorityAssessment" not in normalized

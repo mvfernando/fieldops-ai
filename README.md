@@ -9,8 +9,8 @@ review before saving.
 
 ## Current status
 
-Milestones 0, 1 and 3 are complete. The NVIDIA provider for Milestone 2 is
-implemented and awaits a live smoke test with a locally configured key. See:
+Milestones 0, 1, 2 and 3 are complete. The NVIDIA provider passed a live smoke
+test with synthetic data. See:
 
 - [`AGENTS.md`](AGENTS.md) — project rules and current audit baseline
 - [`docs/IMPLEMENTATION_PLAN.md`](docs/IMPLEMENTATION_PLAN.md) — M0/M1 plan,

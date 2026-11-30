@@ -76,7 +76,7 @@ No database persistence, migrations, public image serving,
 frontend, accounts, RBAC, autonomous actions, repair instructions, or real
 client images. Those belong to later milestones or are out of scope.
 
-## M2 — NVIDIA multimodal provider — in progress
+## M2 — NVIDIA multimodal provider — complete
 
 Implemented in `backend/app/providers/nvidia.py`:
 
@@ -90,8 +90,10 @@ Implemented in `backend/app/providers/nvidia.py`:
 - HTTP-mocked tests covering multimodal payloads, model selection, validation,
   and error redaction.
 
-Pending: configure a new local `backend/.env` key and run one live smoke test
-with synthetic data. Do not commit `.env` or include the key in chat.
+Live smoke test completed successfully with a synthetic boiler image and the
+configured `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning` model. The response
+was HTTP 200 and passed the server-side schema after normalizing the model's
+`priorityAssessment` variant. The key remains local and is not committed.
 
 ## M3 — persistence and confirmed history — complete
 

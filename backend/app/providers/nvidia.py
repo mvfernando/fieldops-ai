@@ -59,6 +59,7 @@ class NvidiaNimProvider:
         try:
             content = response_body["choices"][0]["message"]["content"]
             payload = _parse_json_content(content)
+            payload = _normalize_provider_payload(payload)
             analysis = ObservationAnalysis.model_validate(payload)
         except (KeyError, IndexError, TypeError, ValidationError, json.JSONDecodeError) as exc:
             raise NvidiaProviderError("NVIDIA provider returned an invalid analysis") from exc
@@ -124,3 +125,21 @@ def _parse_json_content(content: Any) -> dict[str, Any]:
     if not isinstance(parsed, dict):
         raise TypeError("provider content is not an object")
     return parsed
+
+
+def _normalize_provider_payload(payload: dict[str, Any]) -> dict[str, Any]:
+    """Normalize documented model variants into the FieldOps response contract."""
+    priority_assessment = payload.get("priorityAssessment")
+    if isinstance(payload.get("priority"), str) and isinstance(priority_assessment, dict):
+        normalized = dict(payload)
+        normalized["priority"] = {
+            "suggested": payload["priority"],
+            "rationale": priority_assessment.get("rationale", ""),
+            "uncertainty": priority_assessment.get("uncertainty", ""),
+            "professional_assessment_recommended": priority_assessment.get(
+                "professional_assessment_recommended", True
+            ),
+        }
+        normalized.pop("priorityAssessment", None)
+        return normalized
+    return payload
