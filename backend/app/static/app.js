@@ -40,7 +40,7 @@ async function analyse(event) {
   if (!form.reportValidity()) return; button.disabled = true; button.textContent = 'Analysing…';
   const data = new FormData(form); data.set('issue_active', $('issue-active').checked ? 'true' : 'false');
   try { state.image = $('image-input').files[0]; renderDraft(await api('/api/analyse', { method:'POST', body:data })); }
-  catch (err) { error.textContent = err.message; error.classList.remove('hidden'); }
+  catch (err) { error.textContent = friendlyError(err); error.classList.remove('hidden'); }
   finally { button.disabled = false; button.textContent = 'Analyse observation'; }
 }
 
@@ -50,7 +50,7 @@ async function confirmDraft() {
     const finalAnalysis = editedAnalysis();
     await api('/api/observations', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({ description:$('description').value.trim(), context:{ property_reference:$('property-reference').value.trim() || null, location:$('location').value.trim() || null, equipment_category:$('equipment-category').value.trim() || null, asset_reference:$('asset-reference').value.trim() || null, issue_active:$('issue-active').checked }, original_analysis:state.analysis, final_analysis:finalAnalysis }) });
     $('draft-status').textContent = 'Confirmed'; $('draft-content').classList.add('hidden'); $('empty-draft').classList.remove('hidden'); await loadHistory();
-  } catch (err) { error.textContent = err.message; error.classList.remove('hidden'); }
+  } catch (err) { error.textContent = friendlyError(err); error.classList.remove('hidden'); }
   finally { button.disabled = false; button.textContent = 'Confirm and save'; }
 }
 
@@ -62,6 +62,7 @@ async function loadHistory() {
 }
 
 function escapeHtml(value) { return String(value).replace(/[&<>'"]/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char])); }
+function friendlyError(error) { return error.message.includes('invalid analysis') ? 'The provider returned an incomplete draft. Please try Analyse observation again.' : error.message; }
 
 $('analysis-form').addEventListener('submit', analyse); $('confirm-button').addEventListener('click', confirmDraft); $('refresh-history').addEventListener('click', loadHistory);
 $('discard-button').addEventListener('click', () => { state.analysis = null; $('draft-content').classList.add('hidden'); $('empty-draft').classList.remove('hidden'); $('draft-status').textContent = 'Waiting for analysis'; });
